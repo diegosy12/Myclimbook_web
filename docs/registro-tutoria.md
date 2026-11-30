@@ -11,6 +11,7 @@ Una entrada **cada semana**. El tutor puede comentar aspectos técnicos en el Pu
 | 2026-11-06 | 2 | 0 | Elegir Myclimbook Web como proyecto del módulo | Repositorio y documentación inicial | Sin bloqueos técnicos | Investigar el sector |
 | 2026-11-13 | 6 | 0 | Mantener el enfoque web sobre la app Android existente | Sector, 6 organizaciones, 6 soluciones y 5 necesidades | `webfetch` no abre PDFs; se usó `r.jina.ai` | Completar objetivos y requisitos |
 | 2026-11-20 | 8 | 0 | Mantener Firebase y añadir API REST con Spring Boot | Objetivos, RF/RNF/REST, obligaciones, ayuda, guion y glosario | Pendiente la aprobación del tutor antes de implementar | Validar H1 y preparar la entrega |
+| 2026-11-27 | 5 | 0 | Editor de marcadores en SVG; backend sobre Firebase Admin SDK; Google Maps como enlace, sin incrustar | Añadida la base del ZIP semana 3 (`02-diseno.md`) y rellenados los apartados 1-4 y 8.1 (D1-D5) | Decisión de D2 propuesta por la IA, pendiente de ratificación del alumno; las 4 fuentes de D1 hay que relanzarlas y confirmar el estado `leído`; aprobación del tutor sobre Firebase sigue abierta (REST-03) | Abrir PR a `main`; apartados 5-9 la semana del 3-dic |
 
 ## Formato de registro anterior (conservado)
 
@@ -111,4 +112,4 @@ Cada semana añade una entrada con este formato:
 
 ---
 
-*Próxima actualización: Semana 4 (27-nov-2026 a 3-dic-2026)*
+*Próxima actualización: Semana 5 (4-dic a 10-dic-2026)*
