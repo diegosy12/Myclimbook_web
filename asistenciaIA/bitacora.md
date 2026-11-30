@@ -15,5 +15,6 @@ Esta bitácora **hace de declaración de uso de IA** del módulo.
 | 2026-11-24 | `OpenCode` · `opencode/big-pickle` | Redactar análisis y SOTA con fuentes públicas; corregí la CNAE, los estados `leído` y la matriz de trazabilidad | `docs/01-analisis.md`, `docs/01b-sota.md` |
 | 2026-11-24 | `OpenCode` · `opencode/big-pickle` | Añadir la base de los ZIPs de las semanas 1 y 2; conservé la configuración anterior como `opencode-anterior.jsonc` | `.github/`, `.opencode/`, `asistenciaIA/`, `docs/` |
 | 2026-11-30 | `OpenCode` (Qwen3.8 Flash) | Abrir y leer 4 fuentes (MDN Canvas, MDN SVG, Firebase Admin SDK, Firestore quickstart); redactar D1-D4 y el diagrama de contexto (apartados 1-4 y 8.1) de docs/02-diseno.md. La IA propuso SVG frente a Canvas para el editor; la decision de D2 la ratifica el alumno | docs/02-diseno.md |
+| 2026-11-30 | Alumno + `OpenCode` (Qwen3.8 Flash) | El alumno levanta la restriccion de AGENTS.md y autoriza al agente a ejecutar git push y abrir/actualizar PR; se mantiene la espera del Approve del tutor en los casos de H2.md (entrega, claves, datos, despliegue, config del repo) | AGENTS.md (v0.2.0) |
 
 Semana 2026-11-19 → 2026-11-26: 2 usos anotados; ficheros: `docs/01-analisis.md`, `docs/01b-sota.md`, `asistenciaIA/`.
