@@ -62,15 +62,40 @@ Ningún `RF-01` a `RF-05` queda sin parte.
 
 ## 5. Recursos (CE 2e)
 
-*Semana del 3-dic. Recursos materiales y personales, con cantidades.*
+| Recurso | Tipo | Cantidad | Para qué parte |
+|---|---|---|---|
+| Desarrollo (programación, pruebas, despliegue) | Personal | 150 horas | Todas |
+| Tutoría y revisión de entregables | Personal | 10 horas | Análisis, diseño y despliegue |
+| Equipo informático (portátil propio) | Material | 1 | Todas |
+| Software base (JDK, Spring Boot, VS Code, Git, Nginx, Let's Encrypt) | Material | 1 | Backend, frontend y despliegue |
+| Servicios Firebase: Authentication, Firestore y Storage (plan Spark) | Material | 1 proyecto | Autenticación, datos, muros y rutas |
+| Dominio `myclimbook.com` | Material | 1 | Despliegue |
+| Alojamiento VPS | Material | 3 meses | Despliegue y pruebas en producción |
 
 ## 6. Presupuesto (CE 2f)
 
-*Semana del 3-dic. Presupuesto desglosado y coherente con los recursos.*
+| Concepto | Cantidad | Precio por unidad | Total | Enlace del precio, fecha y estado |
+|---|---|---|---|---|
+| Horas de desarrollo | 150 | 10 €/h | 1.500 € | [RD 126/2026 (SMI 2026)](https://www.boe.es/buscar/act.php?id=BOE-A-2026-3815) y [art. 34 ET (jornada 40 h)](https://www.boe.es/buscar/act.php?id=BOE-A-2015-11430) · 2026-12-03 · `leído` (ancla el suelo; el €/h lo fija el alumno) |
+| Tutoría y acompañamiento | 10 | 0 €/h | 0 € | Dedicación del centro educativo, no se factura |
+| Equipo informático | 1 | 0 € | 0 € | Ya disponible, no hay compra |
+| Software base | 1 | 0 € | 0 € | Libre/gratuito |
+| Servicios Firebase (plan Spark) | 1 mes | 0 € | 0 € | [firebase.com/pricing](https://firebase.google.com/pricing) · 2026-12-03 · `leído` |
+| Dominio `myclimbook.com` | 1 | 0 € | 0 € | [documento de inicio](00-documentoInicio.md), ya registrado |
+| Alojamiento VPS | 3 meses | 5,49 €/mes | 16,47 € | [hetzner.com/cloud](https://www.hetzner.com/cloud/) · 2026-12-03 · `leído` (excl. IVA) |
+| **Total** | | | **1.516,47 €** | Hosting con 21 % IVA: 19,93 € |
 
 ## 7. Financiación (CE 2g)
 
-*Semana del 3-dic. Cuánto dinero hace falta para empezar y de dónde sale.*
+**Dinero necesario para empezar:** 19,93 € (3 meses de VPS con IVA; el dominio está pagado y Firebase va por plan gratuito). El presupuesto total de 1.516,47 € incluye las 150 horas propias de desarrollo (1.500 €), que **no suponen un desembolso** en el TFG.
+
+| Origen del dinero | Cantidad | Condiciones |
+|---|---|---|
+| Dinero propio (alumno) | 19,93 € | Cubre el VPS en el despliegue. |
+| Trabajo propio no remunerado | 1.500 € | Autoempleo del alumno, no es un pago. |
+| Ayuda externa posible (referencia) | 0 € | [CHEQUES 2026 del IDEPA/SEKUENS](https://www.idepa.es/documents/20147/76120/1.9.Convocatoria_Cheques_2026.pdf/f58f9ee0-40c7-89d7-cad5-8c1cb334d8a6), servicios TIC de digitalización, **convocatoria cerrada** y sin solicitar. |
+
+La suma de orígenes cubre el dinero a pagar (19,93 €).
 
 ## 8. Documentación de diseño (CE 2h)
 
@@ -91,8 +116,126 @@ flowchart LR
 
 ### 8.2 Partes de la aplicación, datos e interfaz
 
-*Semana del 3-dic.*
+#### 8.2.1 Partes de la aplicación
+
+```mermaid
+flowchart LR
+    V["Visitante / Usuario escalador"] --> W["Capa web: Thymeleaf + JS + editor de marcadores SVG"]
+    W -->|"peticiones REST (JSON)"| S["Servidor Spring Boot (Java 17)"]
+    S -->|"Admin SDK (cuenta de servicio)"| B[("Cloud Firestore")]
+    S -->|"subida y descarga de imágenes"| ST[("Cloud Storage")]
+    S -->|"verifica tokens y envía el correo de recuperación"| A["Firebase Authentication"]
+    W -->|"abre el enlace a la ubicación"| G["Google Maps"]
+```
+
+**Cómo leerlo:** el visitante y el usuario usan la capa web, que llama a la API REST del servidor Spring Boot. El servidor lee y escribe en Cloud Firestore, gestiona imágenes en Cloud Storage y valida la sesión con Firebase Authentication (que también envía el correo de recuperación). La web enlaza con Google Maps para la ubicación del sector. Usa los mismos servicios externos que el diagrama de contexto (8.1).
+
+#### 8.2.2 Datos
+
+```mermaid
+erDiagram
+    USUARIO ||--o{ MURO : crea
+    USUARIO ||--o{ SECTOR : crea
+    MURO ||--o{ RUTA : agrupa
+    RUTA ||--o{ MARCADOR : tiene
+    SECTOR ||--o{ VIA_DEPORTIVA : agrupa
+    SECTOR ||--o{ BOULDER : agrupa
+    VIA_DEPORTIVA ||--o{ MARCADOR : tiene
+    BOULDER ||--o{ MARCADOR : tiene
+    USUARIO ||--o{ COMENTARIO : escribe
+    USUARIO ||--o{ VALORACION : da
+    USUARIO ||--o{ PROGRESO : registra
+    USUARIO {
+        string uid
+        string username
+        bool isBanned
+    }
+    MURO {
+        string id
+        string name
+        string imageUrl
+    }
+    RUTA {
+        string id
+        string wallId
+        string gradeV
+    }
+    MARCADOR {
+        float x
+        float y
+        string type
+    }
+    SECTOR {
+        string id
+        string name
+        string locationName
+    }
+    VIA_DEPORTIVA {
+        string id
+        string sectorId
+        string grade
+    }
+    BOULDER {
+        string id
+        string sectorId
+        string grade
+    }
+    COMENTARIO {
+        string id
+        string contentType
+        string contentId
+    }
+    VALORACION {
+        string id
+        string contentType
+        string contentId
+        int stars
+    }
+    PROGRESO {
+        string id
+        string contentType
+        string contentId
+    }
+```
+
+**Cómo leerlo:** un `USUARIO` crea `MURO` y `SECTOR`. El muro agrupa `RUTA`; el sector, `VIA_DEPORTIVA` y `BOULDER`. Cada ruta, vía o búlder tiene sus `MARCADOR` (coordenadas sobre la foto). Los `COMENTARIO`, `VALORACION` y `PROGRESO` los escribe un usuario y apuntan al contenido mediante `contentType` y `contentId`. No se guardan datos personales: el correo vive en Firebase Authentication, fuera de Firestore.
+
+#### 8.2.3 Interfaz
+
+| Pantalla | Quién la usa | Qué se ve y qué se puede hacer | Requisitos |
+|---|---|---|---|
+| Registro / Inicio de sesión | Visitante, usuario | Formulario y botón de acceso | RF-01 |
+| Explorar muros | Usuario | Grid de muros y botón «Añadir muro» | RF-02 |
+| Editor de marcadores | Usuario | Imagen del muro con marcadores SVG arrastrables | RF-02 (RNF-03) |
+| Explorar sectores | Usuario | Lista de sectores con ubicación | RF-03 |
+| Ficha de vía / búlder | Usuario | Datos y botón «Añadir vía/búlder» | RF-03 |
+| Comentar y valorar | Usuario | Estrellas 1-5 y caja de comentario | RF-04 |
+| Perfil y progreso | Usuario | Rutas completadas y estadísticas | RF-05 |
+
+```mermaid
+flowchart LR
+    L["Registro / Login"] -->|"acceso correcto"| M["Explorar muros"]
+    M -->|"añadir muro"| E["Editor de marcadores"]
+    E -->|"guardar ruta"| M
+    M -->|"ir a sectores"| S["Explorar sectores"]
+    S -->|"abrir sector"| F["Ficha vía / búlder"]
+    F -->|"añadir vía / búlder"| S
+    S -->|"valorar / comentar"| C["Comentar y valorar"]
+    C -->|"volver"| S
+    M -->|"perfil"| P["Perfil y progreso"]
+    P -->|"marcar completada"| P
+```
+
+**Cómo leerlo:** el usuario entra desde «Registro / Login». Desde muros pasa al editor de marcadores y a sectores; en cada ficha puede añadir, comentar y valorar, y el perfil acumula el progreso. Lo que muestra cada pantalla existe como dato en 8.2.2 (coherencia).
 
 ## 9. Calidad a controlar (CE 2i)
 
-*Semana del 3-dic. Aspectos de calidad (accesibilidad, rendimiento, seguridad...) con su umbral.*
+| Aspecto | Umbral | Cómo lo voy a medir |
+|---|---|---|
+| Rendimiento | La lista de muros carga en menos de 2 s en 10 Mbps | Media de 5 medidas en DevTools (red 10 Mbps) |
+| Accesibilidad | Sin desbordamiento horizontal en 360, 390 y 412 px | Comprobación en DevTools en esos tres anchos |
+| Seguridad | Ninguna contraseña en texto plano ni en Firestore ni en logs | Revisión del código y del panel de Firebase |
+| Privacidad | El correo no se expone en la API de lectura de muros | Revisión de las respuestas del endpoint |
+| Usabilidad | Un usuario nuevo crea un muro en menos de 5 pasos | Prueba con 3 personas de la comunidad |
+
+Los tres primeros aspectos salen directamente de los `RNF` del análisis, y los dos últimos son adicionales para el diseño.
