@@ -1,6 +1,6 @@
 # AGENTS.md (estructura del curso, semana 1)
 
-Reglas de este proyecto para cualquier agente de OpenCode. Versión: 0.1.0 (adaptada el 24-nov-2026).
+Reglas de este proyecto para cualquier agente de OpenCode. Versión: 0.2.0 (adaptada el 30-nov-2026).
 
 ## Proyecto
 
@@ -14,7 +14,7 @@ Reglas de este proyecto para cualquier agente de OpenCode. Versión: 0.1.0 (adap
 - **No inventes** datos, cifras, empresas, normas ni enlaces. Si no puedes comprobar algo, dilo.
 - Todo dato externo lleva **enlace, fecha de acceso (AAAA-MM-DD) y estado** (`leído` / `sin leer`).
 - El repositorio es **público**: nada de claves, contraseñas ni datos personales.
-- No ejecutes `git push`, `git reset` ni borrados: los ejecuta la persona.
+- **Git (actualizado 30-nov-2026 por el alumno):** el agente puede ejecutar `git add`, `git commit`, `git push`, `git pull` y abrir o actualizar Pull Requests cuando el alumno lo pida. **No** ejecuta `git reset --hard`, `git rebase` ni borrados destructivos sin confirmación explícita. Antes de integrar (merge) un PR, espera el *Approve* del tutor en estos casos de `H2.md`: primer Pull Request, una entrega, seguridad, claves, datos personales, despliegue y configuración del repositorio.
 - Diagramas en **Mermaid**, no imágenes.
 
 ## Dónde está cada cosa
